@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004245-1B00-MixedQubitStateResistanceToParticleLoss",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether the specified state $\\rho_{N,m}$ is $m$-resistant for every admissible pair $(N,m)$. The initial state must be entangled. For every set $J\\subseteq V$ of size $m$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be entangled. For every set $J\\subseteq V$ of size $m+1$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be fully separable.",
+          "title": "Resistance to particle loss for the mixed qubit states of Quinta and coauthors",
+          "value": "Tests whether one explicit family of mixed qubit states realizes every admissible positive loss threshold."
+        },
+        "zh": {
+          "statement": "判断对每一组容许参数 $(N,m)$，指定态 $\\rho_{N,m}$ 是否都具有 $m$ 抗损性。初态须纠缠。对每个大小为 $m$ 的集合 $J\\subseteq V$，约化态 $\\operatorname{Tr}_{J}\\rho_{N,m}$ 须纠缠。对每个大小为 $m+1$ 的集合 $J\\subseteq V$，约化态 $\\operatorname{Tr}_{J}\\rho_{N,m}$ 须完全可分。",
+          "title": "Quinta 等人给出的混合比特态的抗损性",
+          "value": "检验一族明确给出的混合比特态是否实现所有容许的正损失阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gonçalo M. Quinta",
+          "Rui André",
+          "Adam Burchardt",
+          "Karol Życzkowski"
+        ],
+        "locator": "Page six, Section Four, subsection A, the unnumbered conjecture accompanying Equations Twenty-Nine and Thirty.",
+        "path": "README.md",
+        "prior_credit": "Quinta and coauthors propose the mixed-state construction and report numerical checks through seven qubits.",
+        "revision": "06917637946595efb6835d99fb4fe2125ea5b362",
+        "sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d"
+      },
+      "state": "preparing",
+      "target_digest": "380c72865784aa563af569d043dcabaca98de6ba19b48f50ce39e12dbef5cdb2"
+    }
+  }
 }
