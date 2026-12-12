@@ -24,6 +24,30 @@
           "value": "检验一族明确给出的混合比特态是否实现所有容许的正损失阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "A threshold of zero lies outside the original positive-integer conjecture. Loss of all but one site leaves a fully separable one-site state, so the admissible form stops at two retained sites for the entanglement clause. One site may remain for the following separability clause.",
+        "correspondence": {
+          "conclusion": "For every admissible positive threshold the specified mixed state is asserted to be entangled before loss and after every loss of that size, and fully separable after every loss of one more qubit.",
+          "correspondence": "The proof obligations match the domain, local density and product predicates, support size, branch amplitudes, auxiliary trace, state normalization, and the three tests on exact-cardinality loss sets.",
+          "definitions": "Each support determines a branch with two computational basis words. Orthogonal auxiliary labels leave a sum of branch projectors. The density matrix has trace one. Partial trace sums over equal lost words, and full separability uses finite convex mixtures of products of local density matrices.",
+          "hypotheses": "The conjecture specifies positive integers. An admissible positive loss threshold leaves at least two qubits after that many losses, in accordance with the range discussed on page ten.",
+          "reviewer": "site-review-84F_adaX0h-VT25sICKl9jJVY_R3lXHDJKnhyuTWpio",
+          "scope": "The four original authors pose this question in subsection Four A. Conjecture One in Section Five asks for existence of a pure state in some local dimension. The written counterexample in the implementation handoff applies to the specified mixed family in subsection Four A.",
+          "source_statement": "The unnumbered conjecture on page six of the first arXiv version follows the heading for the fourth mixed-state case. Section Three on page three supplies the three resistance obligations, and Equation Nine on page four supplies the branch amplitudes."
+        },
+        "dependencies": "The source dependencies are the resistance definition on page three and the construction in Equations Nine, Twenty-Nine and Thirty. The Lean target uses finite sums, products, and complex matrices from Mathlib.",
+        "domains": "The sizes are natural numbers, physical sites form a finite set, and each site has a two-element computational basis. Local matrices have complex entries and mixture weights are real.",
+        "evidence": {
+          "audit_sha256": "d9701558da4723bfcad4966d21a033a3ecc6e7676ec90a587a4713acb2f1e27b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65e1201cc789b76cacbf8567d50e89f87f86d2718105b6d7e698aabc4ed9ac40"
+        },
+        "nonvacuity": "Three qubits and one loss form an admissible pair. Both prescribed sizes of loss sets occur for every admissible pair, the support family is nonempty, and the sum of squared branch norms is positive.",
+        "preparer": "site-publication-06917637946595efb6835d99fb4fe2125ea5b362",
+        "reviewer": "site-review-84F_adaX0h-VT25sICKl9jJVY_R3lXHDJKnhyuTWpio",
+        "source_sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d",
+        "target_digest": "380c72865784aa563af569d043dcabaca98de6ba19b48f50ce39e12dbef5cdb2"
+      },
       "source": {
         "authors": [
           "Gonçalo M. Quinta",
@@ -37,7 +61,7 @@
         "revision": "06917637946595efb6835d99fb4fe2125ea5b362",
         "sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "380c72865784aa563af569d043dcabaca98de6ba19b48f50ce39e12dbef5cdb2"
     }
   }
