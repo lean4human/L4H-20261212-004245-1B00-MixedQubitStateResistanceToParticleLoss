@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single retained qubit is always fully separable, which excludes the endpoint where the threshold is one less than the particle count.",
+      "clause": "admissible_parameters",
+      "conclusion": "The restriction fixes the domain of the universal mixed-state conjecture and supplies both required sizes of loss sets.",
+      "definitions": "The particle count and the loss threshold are integers in the original conjecture and natural numbers with the stated bounds in Lean.",
+      "dependencies": "Page six supplies the positive quantifiers, page three supplies the definition, and page ten discusses the admissible range.",
+      "hypotheses": "The first preprint says that the particle count exceeds the positive threshold. The manuscript explicitly states the admissible bound for entanglement.",
+      "nonvacuity": "One loss from three qubits leaves two, and a loss of a second qubit leaves one. This pair belongs to the quantified range.",
+      "quantifiers": "Every pair of natural numbers is considered subject to a positive threshold and at least two sites remaining after losses of that size.",
+      "scope_and_credit": "The frozen question covers the original positive thresholds in the admissible range discussed by the four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one projectors onto individual basis vectors are allowed, as are other positive semidefinite trace-one matrices.",
+      "clause": "local_density",
+      "conclusion": "Every local tensor factor in the finite mixture has the positivity and trace conditions of a single-qubit density matrix.",
+      "definitions": "A Hermitian matrix with nonnegative real quadratic form is positive semidefinite. The diagonal sum fixes trace one.",
+      "dependencies": "Hermitian symmetry and the quadratic form are expressed through complex conjugation, finite sums and the real part.",
+      "hypotheses": "Each tensor factor acts on one retained qubit, so its row and column types both have exactly two basis elements.",
+      "nonvacuity": "Each computational basis projector has the required conjugate symmetry, trace one and a nonnegative quadratic form.",
+      "quantifiers": "Hermitian symmetry is required for every pair of local entries, and the quadratic form is tested on every complex vector on the two-element basis.",
+      "scope_and_credit": "These factor conditions implement the full-separability reading of the separable marginals in the original resistance definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one retained site the product has a single factor. With no losses the product runs over every site.",
+      "clause": "full_separability",
+      "conclusion": "The resulting predicate gives full separability of the marginal, and its negation gives the ordinary entanglement used by the conjecture.",
+      "definitions": "A product of single-qubit matrices has entries given by the product of local entries. A finite convex mixture sums those entries with normalized nonnegative weights.",
+      "dependencies": "The mixture uses the local density predicate, real weights cast to complex entries, and finite products on the complement of the loss set.",
+      "hypotheses": "The factors range over exactly the retained sites and every factor in every summand must satisfy the local density predicate.",
+      "nonvacuity": "The requirement that weights sum to one excludes an empty decomposition. One term can represent a product of local densities.",
+      "quantifiers": "For each fixed loss set and matrix, the finite number of summands, their weights, and their local factors are existential, and every matrix entry must match.",
+      "scope_and_credit": "This is the ordinary full-separability notion used with the first preprint resistance definition, including for more than two retained sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the maximal admissible loss threshold each support contains two sites and still gives distinct basis words.",
+      "clause": "branches",
+      "conclusion": "The two amplitudes and their support reproduce Equation Nine with the zero-filled complement in Equation Thirty.",
+      "definitions": "A branch places the threshold plus one at the all-zero word and one at the support indicator word, with sites outside the support set to zero.",
+      "dependencies": "The construction uses all finite site subsets of the specified cardinality, with binary digits attached by membership.",
+      "hypotheses": "The admissible threshold leaves a support of size at least two, and its size is bounded above by the number of sites.",
+      "nonvacuity": "The family of supports is nonempty and the all-zero word contributes a nonzero amplitude in each branch.",
+      "quantifiers": "The support family contains every subset of the required size exactly once, and the branch amplitudes are evaluated on every binary word.",
+      "scope_and_credit": "These are the four authors’ mixed-state branches. Their pure-state ansatz is a separate construction in subsection Four B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct branch vectors may have the same all-zero component. Their different auxiliary labels still remove cross-branch terms.",
+      "clause": "auxiliary_partial_trace",
+      "conclusion": "The matrix numerator is the unnormalized physical operator obtained by taking the auxiliary partial trace.",
+      "definitions": "Tracing over orthonormal auxiliary labels retains one outer product per branch because distinct labels have inner product zero.",
+      "dependencies": "The numerator is the support sum with multiplier given by the conjugate of the second branch coordinate.",
+      "hypotheses": "Equation Thirty attaches a separate auxiliary basis label to every support occurring in the superposition.",
+      "nonvacuity": "At least one support exists, and each branch has positive squared norm, so the sum of branch projectors has positive trace.",
+      "quantifiers": "The numerator sum runs over every support, with one ket coordinate and one conjugate bra coordinate for each support.",
+      "scope_and_credit": "The auxiliary register and the branch sum are the construction in Equation Thirty. This trace is the one in the numerator of Equation Twenty-Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty loss set there is a single empty word. The marginal then gives the complete normalized density matrix with its sites reindexed.",
+      "clause": "normalized_loss_marginal",
+      "conclusion": "Division by the trace gives the trace-one density matrix described by the source, and the same divisor normalizes every loss marginal.",
+      "definitions": "The numerator diagonal sum is the trace. Pairing each lost basis word with both retained words computes the partial trace entry.",
+      "dependencies": "The construction uses the branch projector diagonal and finite summation over common lost words on the row and column sides.",
+      "hypotheses": "There is at least one nonzero branch, so the trace divisor is positive throughout the admissible range.",
+      "nonvacuity": "For the chosen branch amplitudes the trace is the support count times the sum of the two squared amplitudes. Both factors are positive.",
+      "quantifiers": "For every loss set and each pair of retained binary words, the marginal sums over every binary word on the lost sites.",
+      "scope_and_credit": "Equation Twenty-Nine prints the vector norm in its denominator. The manuscript explicitly uses the trace-one representative of that positive operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty loss set supplies the full-system density matrix even though the threshold in this conjecture is positive.",
+      "clause": "initial_entanglement",
+      "conclusion": "The first conjunct expresses that the original density matrix itself must be entangled.",
+      "definitions": "Initial entanglement is the failure of full separability for the normalized full-system state.",
+      "dependencies": "This conjunct refers to the normalized partial trace and to the finite product-mixture predicate.",
+      "hypotheses": "Taking the marginal at the empty set keeps every site of the original state.",
+      "nonvacuity": "The empty lost subsystem has one binary word, leaving the full normalized numerator in the marginal.",
+      "quantifiers": "For each admissible pair the initial-state test uses the one loss set with no elements.",
+      "scope_and_credit": "The opening phrase of the resistance definition on page three requires an entangled initial state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the largest admissible threshold the system retains two qubits for this test.",
+      "clause": "entanglement_at_threshold",
+      "conclusion": "Every marginal at the prescribed loss size must be entangled. A fully separable marginal at even one such set refutes this conjunct.",
+      "definitions": "The marginal traces out those sites and entanglement is the failure of the full-separability predicate.",
+      "dependencies": "This conjunct uses the same normalized density, partial trace and full-separability predicate as the other two obligations.",
+      "hypotheses": "The loss-set equality fixes the first prescribed size, leaving at least two sites by admissibility.",
+      "nonvacuity": "There is at least one loss set of the prescribed size because that size is strictly below the total particle count.",
+      "quantifiers": "The statement quantifies over every finite set of lost sites with cardinality exactly the threshold.",
+      "scope_and_credit": "The first bullet of the original resistance definition supplies this clause. The implementation handoff counterexample applies here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the maximal admissible threshold one site remains after this loss and its density matrix is fully separable.",
+      "clause": "separability_after_one_more_loss",
+      "conclusion": "The marginal for every such loss set must satisfy the positive full-separability predicate.",
+      "definitions": "Full separability means a finite convex combination of products of density matrices on the retained sites.",
+      "dependencies": "The same normalized marginal and local tensor-product mixture appear here, with full separability required affirmatively.",
+      "hypotheses": "Taking one additional loss leaves at least one retained site for each admissible pair.",
+      "nonvacuity": "That loss-set size is smaller than the number of sites, so there are loss sets of the required size throughout the range.",
+      "quantifiers": "The statement quantifies over every finite set of lost sites whose cardinality is exactly one greater than the threshold.",
+      "scope_and_credit": "The second bullet on page three imposes separability after an arbitrary set of one additional loss.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65e1201cc789b76cacbf8567d50e89f87f86d2718105b6d7e698aabc4ed9ac40",
+  "repository": "lean4human/L4H-20261212-004245-1B00-MixedQubitStateResistanceToParticleLoss",
+  "reviewer_operation": "site-review-84F_adaX0h-VT25sICKl9jJVY_R3lXHDJKnhyuTWpio",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture is stated in the first arXiv version on page six, with the definition on page three and the branch amplitudes on page four. Each part of the construction and each of the three resistance obligations has a frozen text anchor. The manuscript discloses the printed square-root denominator and uses the trace-one density matrix, and it records the excluded one-qubit entanglement boundary and the positive admissible range. The registered target keeps the original universal direction for the specified mixed qubit family.",
+  "source_digest": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d",
+  "target_id": "proposition"
+}
