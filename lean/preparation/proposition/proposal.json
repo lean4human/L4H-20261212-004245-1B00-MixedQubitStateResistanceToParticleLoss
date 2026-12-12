@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The authors state the conjecture for positive integers $N,m$ with $N>m$. At $m=N-1$, only one qubit remains, so that marginal is fully separable. Use the admissible range $m+2\\le N$. Set $V=\\{1,\\ldots,N\\}$ and $k=N-m$. For each $k$-element subset $S$ of $V$, let $e_S$ be the binary basis word with ones exactly at the sites in $S$. Equation Nine assigns the amplitudes used in the branch",
+      "id": "admissible_parameters",
+      "lean_fragment": "    ∀ N m : ℕ, 0 < m → m + 2 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state on the remaining qubits is fully separable if it is a finite convex combination of tensor products of single-qubit positive semidefinite trace-one matrices. It is entangled if it fails this condition.",
+      "id": "local_density",
+      "lean_fragment": "      let localDensity : Matrix (Fin 2) (Fin 2) ℂ → Prop := fun A =>\n        (∀ a b : Fin 2, A a b = star (A b a)) ∧\n        (Finset.univ.sum (fun a : Fin 2 => A a a) = 1) ∧\n        (∀ v : Fin 2 → ℂ,\n          0 ≤ (Finset.univ.sum (fun a : Fin 2 =>\n            Finset.univ.sum (fun b : Fin 2 => star (v a) * A a b * v b))).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state on the remaining qubits is fully separable if it is a finite convex combination of tensor products of single-qubit positive semidefinite trace-one matrices. It is entangled if it fails this condition.",
+      "id": "full_separability",
+      "lean_fragment": "      let fullySeparable :\n          (J : Finset (Fin N)) →\n            Matrix ({i : Fin N // i ∉ J} → Fin 2) ({i : Fin N // i ∉ J} → Fin 2) ℂ →\n            Prop :=\n        fun J rho =>\n          ∃ (r : ℕ) (p : Fin r → ℝ)\n              (A : Fin r → {i : Fin N // i ∉ J} → Matrix (Fin 2) (Fin 2) ℂ),\n            (∀ t, 0 ≤ p t) ∧\n            (Finset.univ.sum p = 1) ∧\n            (∀ t i, localDensity (A t i)) ∧\n            (∀ x y, rho x y = Finset.univ.sum (fun t : Fin r =>\n              (p t : ℂ) * Finset.univ.prod (fun i : {i : Fin N // i ∉ J} =>\n                A t i (x i) (y i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors state the conjecture for positive integers $N,m$ with $N>m$. At $m=N-1$, only one qubit remains, so that marginal is fully separable. Use the admissible range $m+2\\le N$. Set $V=\\{1,\\ldots,N\\}$ and $k=N-m$. For each $k$-element subset $S$ of $V$, let $e_S$ be the binary basis word with ones exactly at the sites in $S$. Equation Nine assigns the amplitudes used in the branch\n$$\n\\lvert v_S\\rangle=(m+1)\\lvert 0^N\\rangle+\\lvert e_S\\rangle .\n$$",
+      "id": "branches",
+      "lean_fragment": "      let supports := (Finset.univ : Finset (Fin N)).powersetCard (N - m)\n      let branch : Finset (Fin N) → (Fin N → Fin 2) → ℂ := fun S x =>\n        (if x = (fun _ => 0) then (m : ℂ) + 1 else 0) +\n        (if x = (fun i => if i ∈ S then 1 else 0) then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation Thirty uses one mutually orthogonal auxiliary basis label $\\lvert S\\rangle_\\Lambda$ per branch. Tracing out that register in $\\lvert\\psi_{N,m}\\rangle=\\sum_{|S|=k}\\lvert v_S\\rangle\\otimes\\lvert S\\rangle_\\Lambda$ gives\n$$\nA_{N,m}=\\sum_{|S|=k}\\lvert v_S\\rangle\\langle v_S\\rvert,\n\\qquad\nT=\\operatorname{Tr} A_{N,m}=\\langle\\psi_{N,m}\\mid\\psi_{N,m}\\rangle\n=\\binom{N}{k}\\big((m+1)^2+1\\big).\n$$",
+      "id": "auxiliary_partial_trace",
+      "lean_fragment": "      let numerator : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ := fun x y =>\n        supports.sum (fun S => branch S x * star (branch S y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation Thirty uses one mutually orthogonal auxiliary basis label $\\lvert S\\rangle_\\Lambda$ per branch. Tracing out that register in $\\lvert\\psi_{N,m}\\rangle=\\sum_{|S|=k}\\lvert v_S\\rangle\\otimes\\lvert S\\rangle_\\Lambda$ gives\n$$\nA_{N,m}=\\sum_{|S|=k}\\lvert v_S\\rangle\\langle v_S\\rvert,\n\\qquad\nT=\\operatorname{Tr} A_{N,m}=\\langle\\psi_{N,m}\\mid\\psi_{N,m}\\rangle\n=\\binom{N}{k}\\big((m+1)^2+1\\big).\n$$\nEquation Twenty-Nine prints the scalar denominator $\\sqrt{T}$. Its trace-one density matrix is $\\rho_{N,m}=A_{N,m}/T$, which is used for the resistance conjecture.",
+      "id": "normalized_loss_marginal",
+      "lean_fragment": "      let trace := Finset.univ.sum (fun z : Fin N → Fin 2 => numerator z z)\n      let marginal :\n          (J : Finset (Fin N)) →\n            Matrix ({i : Fin N // i ∉ J} → Fin 2) ({i : Fin N // i ∉ J} → Fin 2) ℂ :=\n        fun J x y =>\n          let combine (lost : {i : Fin N // i ∈ J} → Fin 2)\n              (kept : {i : Fin N // i ∉ J} → Fin 2) : Fin N → Fin 2 :=\n            fun i => if h : i ∈ J then lost ⟨i, h⟩ else kept ⟨i, h⟩\n          Finset.univ.sum (fun a : {i : Fin N // i ∈ J} → Fin 2 =>\n            numerator (combine a x) (combine a y) / trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial state must be entangled.",
+      "id": "initial_entanglement",
+      "lean_fragment": "      (¬ fullySeparable ∅ (marginal ∅)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J\\subseteq V$ of size $m$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be entangled.",
+      "id": "entanglement_at_threshold",
+      "lean_fragment": "      (∀ J : Finset (Fin N), J.card = m → ¬ fullySeparable J (marginal J)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J\\subseteq V$ of size $m+1$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be fully separable.",
+      "id": "separability_after_one_more_loss",
+      "lean_fragment": "      (∀ J : Finset (Fin N), J.card = m + 1 → fullySeparable J (marginal J))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06917637946595efb6835d99fb4fe2125ea5b362",
+  "reading": {
+    "en": {
+      "contribution": "The formal target uses the trace-one density matrix from the auxiliary-label construction. It asks for initial entanglement, entanglement after every loss of exactly the prescribed size, and full separability after every loss of one additional qubit.",
+      "credit": "Gonçalo M. Quinta, Rui André, Adam Burchardt and Karol Życzkowski proposed the conjecture in their August 2019 preprint and reported checks through seven qubits. The implementation handoff supplies a written counterexample at nine qubits and six losses.",
+      "motivation": "Quinta and coauthors used cut-resistant links to motivate multipartite quantum states whose entanglement survives loss up to a prescribed threshold. The question asks whether their explicit mixed qubit family realizes each admissible positive threshold.",
+      "statement": "Determine whether the specified state $\\rho_{N,m}$ is $m$-resistant for every admissible pair $(N,m)$. The initial state must be entangled. For every set $J\\subseteq V$ of size $m$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be entangled. For every set $J\\subseteq V$ of size $m+1$, the marginal $\\operatorname{Tr}_{J}\\rho_{N,m}$ must be fully separable.",
+      "title": "Resistance to particle loss for the mixed qubit states of Quinta and coauthors"
+    },
+    "zh": {
+      "contribution": "冻结目标使用辅助标签构造对应的迹一密度矩阵，要求初态纠缠、任意恰好丢失阈值数量的比特后仍纠缠，并且任意多丢失一个比特后所得状态完全可分。",
+      "credit": "Gonçalo M. Quinta、Rui André、Adam Burchardt 和 Karol Życzkowski 在二零一九年八月的首版预印本中提出猜想，并报告了至七比特的检验。书面反例来自本题实现交接，取九比特并丢失六方。",
+      "motivation": "Quinta 等人从抗切割链环出发，研究多方量子态的纠缠可承受何种粒子损失。本题询问他们明确构造的混合比特态族能否实现每个容许的正损失阈值。",
+      "statement": "判断对每一组容许参数 $(N,m)$，指定态 $\\rho_{N,m}$ 是否都具有 $m$ 抗损性。初态须纠缠。对每个大小为 $m$ 的集合 $J\\subseteq V$，约化态 $\\operatorname{Tr}_{J}\\rho_{N,m}$ 须纠缠。对每个大小为 $m+1$ 的集合 $J\\subseteq V$，约化态 $\\operatorname{Tr}_{J}\\rho_{N,m}$ 须完全可分。",
+      "title": "Quinta 等人给出的混合比特态的抗损性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004245-1B00-MixedQubitStateResistanceToParticleLoss",
+  "review_scope": {
+    "boundary_cases": "A threshold of zero lies outside the original positive-integer conjecture. Loss of all but one site leaves a fully separable one-site state, so the admissible form stops at two retained sites for the entanglement clause. One site may remain for the following separability clause.",
+    "correspondence": {
+      "conclusion": "For every admissible positive threshold the specified mixed state is asserted to be entangled before loss and after every loss of that size, and fully separable after every loss of one more qubit.",
+      "correspondence": "The proof obligations match the domain, local density and product predicates, support size, branch amplitudes, auxiliary trace, state normalization, and the three tests on exact-cardinality loss sets.",
+      "definitions": "Each support determines a branch with two computational basis words. Orthogonal auxiliary labels leave a sum of branch projectors. The density matrix has trace one. Partial trace sums over equal lost words, and full separability uses finite convex mixtures of products of local density matrices.",
+      "hypotheses": "The conjecture specifies positive integers. An admissible positive loss threshold leaves at least two qubits after that many losses, in accordance with the range discussed on page ten.",
+      "reviewer": "site-review-84F_adaX0h-VT25sICKl9jJVY_R3lXHDJKnhyuTWpio",
+      "scope": "The four original authors pose this question in subsection Four A. Conjecture One in Section Five asks for existence of a pure state in some local dimension. The written counterexample in the implementation handoff applies to the specified mixed family in subsection Four A.",
+      "source_statement": "The unnumbered conjecture on page six of the first arXiv version follows the heading for the fourth mixed-state case. Section Three on page three supplies the three resistance obligations, and Equation Nine on page four supplies the branch amplitudes."
+    },
+    "dependencies": "The source dependencies are the resistance definition on page three and the construction in Equations Nine, Twenty-Nine and Thirty. The Lean target uses finite sums, products, and complex matrices from Mathlib.",
+    "domains": "The sizes are natural numbers, physical sites form a finite set, and each site has a two-element computational basis. Local matrices have complex entries and mixture weights are real.",
+    "nonvacuity": "Three qubits and one loss form an admissible pair. Both prescribed sizes of loss sets occur for every admissible pair, the support family is nonempty, and the sum of squared branch norms is positive.",
+    "preparer": "site-publication-06917637946595efb6835d99fb4fe2125ea5b362",
+    "reviewer": "site-review-84F_adaX0h-VT25sICKl9jJVY_R3lXHDJKnhyuTWpio",
+    "source_sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d",
+    "target_digest": "380c72865784aa563af569d043dcabaca98de6ba19b48f50ce39e12dbef5cdb2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonçalo M. Quinta",
+      "Rui André",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "Page six, Section Four, subsection A, the unnumbered conjecture accompanying Equations Twenty-Nine and Thirty.",
+    "path": "README.md",
+    "prior_credit": "Quinta and coauthors propose the mixed-state construction and report numerical checks through seven qubits.",
+    "revision": "06917637946595efb6835d99fb4fe2125ea5b362",
+    "sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d"
+  },
+  "source_digest": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d",
+  "sources": {
+    "README.md": {
+      "sha256": "22d988b2bd9817a88f392ea91a83d7f6e253d4f34d6fbfc2430bb0ea8b07aa7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ N m : ℕ, 0 < m → m + 2 ≤ N →\n      let localDensity : Matrix (Fin 2) (Fin 2) ℂ → Prop := fun A =>\n        (∀ a b : Fin 2, A a b = star (A b a)) ∧\n        (Finset.univ.sum (fun a : Fin 2 => A a a) = 1) ∧\n        (∀ v : Fin 2 → ℂ,\n          0 ≤ (Finset.univ.sum (fun a : Fin 2 =>\n            Finset.univ.sum (fun b : Fin 2 => star (v a) * A a b * v b))).re)\n      let fullySeparable :\n          (J : Finset (Fin N)) →\n            Matrix ({i : Fin N // i ∉ J} → Fin 2) ({i : Fin N // i ∉ J} → Fin 2) ℂ →\n            Prop :=\n        fun J rho =>\n          ∃ (r : ℕ) (p : Fin r → ℝ)\n              (A : Fin r → {i : Fin N // i ∉ J} → Matrix (Fin 2) (Fin 2) ℂ),\n            (∀ t, 0 ≤ p t) ∧\n            (Finset.univ.sum p = 1) ∧\n            (∀ t i, localDensity (A t i)) ∧\n            (∀ x y, rho x y = Finset.univ.sum (fun t : Fin r =>\n              (p t : ℂ) * Finset.univ.prod (fun i : {i : Fin N // i ∉ J} =>\n                A t i (x i) (y i))))\n      let supports := (Finset.univ : Finset (Fin N)).powersetCard (N - m)\n      let branch : Finset (Fin N) → (Fin N → Fin 2) → ℂ := fun S x =>\n        (if x = (fun _ => 0) then (m : ℂ) + 1 else 0) +\n        (if x = (fun i => if i ∈ S then 1 else 0) then 1 else 0)\n      let numerator : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ := fun x y =>\n        supports.sum (fun S => branch S x * star (branch S y))\n      let trace := Finset.univ.sum (fun z : Fin N → Fin 2 => numerator z z)\n      let marginal :\n          (J : Finset (Fin N)) →\n            Matrix ({i : Fin N // i ∉ J} → Fin 2) ({i : Fin N // i ∉ J} → Fin 2) ℂ :=\n        fun J x y =>\n          let combine (lost : {i : Fin N // i ∈ J} → Fin 2)\n              (kept : {i : Fin N // i ∉ J} → Fin 2) : Fin N → Fin 2 :=\n            fun i => if h : i ∈ J then lost ⟨i, h⟩ else kept ⟨i, h⟩\n          Finset.univ.sum (fun a : {i : Fin N // i ∈ J} → Fin 2 =>\n            numerator (combine a x) (combine a y) / trace)\n      (¬ fullySeparable ∅ (marginal ∅)) ∧\n      (∀ J : Finset (Fin N), J.card = m → ¬ fullySeparable J (marginal J)) ∧\n      (∀ J : Finset (Fin N), J.card = m + 1 → fullySeparable J (marginal J))\n",
+    "state": "preparing",
+    "target_digest": "380c72865784aa563af569d043dcabaca98de6ba19b48f50ce39e12dbef5cdb2"
+  },
+  "target_id": "proposition"
+}
